@@ -1,0 +1,33 @@
+STEP 1 — LOGIN
+
+curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"ballers1801@example.com\",\"password\":\"password123\"}"
+
+Response:
+{"message":"OTP sent","loginSessionId":"4vsoo6e"}
+
+
+
+STEP 2 — VERIFY OTP
+
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d "{\"loginSessionId\":\"4vsoo6e\",\"otp\":\"651590\"}"
+
+Response:
+{"message":"OTP verified","sessionId":"4vsoo6e"}
+
+
+
+STEP 3 — GET TOKEN
+
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJhbGxlcnMxODAxQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiNHZzb282ZSIsImlhdCI6MTc3MDgzMTg0NCwiZXhwIjoxNzcwODMyNzQ0fQ.MTHcbN1vVj_pfx3b-46NcFRj__7c6gjepYW5gT5KX_o","expires_in":900}
+
+
+
+STEP 4 — ACCESS PROTECTED ROUTE
+
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJhbGxlcnMxODAxQGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoiNHZzb282ZSIsImlhdCI6MTc3MDgzMTg0NCwiZXhwIjoxNzcwODMyNzQ0fQ.MTHcbN1vVj_pfx3b-46NcFRj__7c6gjepYW5gT5KX_o" http://localhost:3000/protected
+
+Response:
+{"message":"Access granted","user":{"email":"ballers1801@example.com","sessionId":"4vsoo6e","iat":1770831844,"exp":1770832744},"success_flag":"FLAG-YmFsbGVyczE4MDFAZXhhbXBsZS5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="}
